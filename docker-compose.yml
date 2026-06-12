@@ -1,0 +1,17 @@
+services:
+  api-go:
+    build: ./api-go
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_API_URL=http://api-node:3100
+    depends_on:
+      - api-node
+
+  api-node:
+    build: ./api-node
+    ports:
+      - "3100:3100"
+    environment:
+      - PORT=3100
